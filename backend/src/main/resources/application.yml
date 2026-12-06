@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: feuvert
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/feuvert}
+    username: ${DB_USER:feuvert}
+    password: ${DB_PASSWORD:feuvert}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 3MB
+      max-request-size: 4MB
+feuvert:
+  # Si renseigné, les routes /api/projets exigent l'en-tête X-Admin-Token. Vide = ouvert (développement local).
+  admin-token: ${ADMIN_TOKEN:}
+  cors:
+    allowed-origin: ${CORS_ORIGIN:http://localhost:4200}
