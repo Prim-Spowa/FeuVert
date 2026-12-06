@@ -17,7 +17,7 @@
 ## Vérifications faites
 - Frontend : `ng build` et `ng test` (12 tests) verts.
 - Règles `domain/` : compilées avec `javac`, 12 cas rejoués hors Maven, tous OK.
-- Backend Spring (JPA, Flyway, contrôleurs, PDF OpenPDF) et tests JUnit : écrits mais **non exécutés** (Maven Central inaccessible depuis l'environnement de création). Specs Cypress écrites mais non exécutées (binaire non téléchargeable). La CI GitHub Actions les exécutera au premier push.
+- Backend Spring (JPA, Flyway, contrôleurs, PDF OpenPDF), tests JUnit et specs Cypress : exécutés par la CI GitHub Actions, verte (run #4 : backend, frontend, e2e). Non exécutés dans l’environnement de création (Maven Central inaccessible).
 
 ## Prochaines actions
 - Vérifier la CI, corriger si besoin.
