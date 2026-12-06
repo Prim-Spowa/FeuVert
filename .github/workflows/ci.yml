@@ -39,10 +39,20 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
+      - name: Installer les dépendances
+        working-directory: frontend
+        run: npm ci
+      - name: Démarrer le serveur Angular
+        working-directory: frontend
+        run: |
+          nohup npm start -- --host 127.0.0.1 --port 4200 > ../ng-serve.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -sf -o /dev/null http://127.0.0.1:4200/; then echo "serveur prêt"; exit 0; fi
+            sleep 2
+          done
+          echo "serveur non démarré"; cat ../ng-serve.log; exit 1
       - name: Tests Cypress (serveur simulé)
         uses: cypress-io/github-action@v6
         with:
           working-directory: frontend
-          start: npm start -- --host 127.0.0.1 --port 4200
-          wait-on: 'tcp:127.0.0.1:4200'
-          wait-on-timeout: 180
+          install: false
