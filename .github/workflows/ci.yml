@@ -44,5 +44,5 @@ jobs:
         with:
           working-directory: frontend
           start: npm start -- --host 127.0.0.1 --port 4200
-          wait-on: 'http://127.0.0.1:4200'
+          wait-on: 'tcp:127.0.0.1:4200'
           wait-on-timeout: 180
