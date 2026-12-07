@@ -3,14 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "description": "Point d'entrée à la racine : lance la base PostgreSQL (docker compose), l'API Spring Boot et le front Angular. Utilisé par RepoLaunch.",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "postinstall": "npm --prefix frontend ci",
     "preflight": "node scripts/preflight.mjs",
     "start": "npm run preflight && concurrently -k -n api,web -c blue,green \"npm run start:api\" \"npm run start:web\"",
-    "start:api": "mvn -B -f backend/pom.xml spring-boot:run",
+    "start:api": "node scripts/mvn.mjs -B -f backend/pom.xml spring-boot:run",
     "start:web": "npm --prefix frontend start",
-    "test": "mvn -B -f backend/pom.xml verify && npm --prefix frontend test -- --watch=false"
+    "test": "node scripts/mvn.mjs -B -f backend/pom.xml verify && npm --prefix frontend test -- --watch=false"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"

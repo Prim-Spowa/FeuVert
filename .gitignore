@@ -8,3 +8,4 @@ frontend/cypress/screenshots/
 .vscode/
 *.log
 node_modules/
+.tools/
