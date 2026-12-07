@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="Logo FeuVert" width="96" height="96">
+</p>
+
 # FeuVert
 
 Recette client et procès-verbal de livraison. Le prestataire (freelance) liste les points à valider après une livraison ; le client les teste un par un depuis un simple lien, **accepte ou refuse chaque point avec un commentaire et une capture d'écran**. Quand tout est accepté, FeuVert génère un **procès-verbal de recette daté, en PDF**.
