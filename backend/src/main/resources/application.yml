@@ -2,7 +2,7 @@ spring:
   application:
     name: feuvert
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/feuvert}
+    url: ${DB_URL:jdbc:postgresql://localhost:5434/feuvert}
     username: ${DB_USER:feuvert}
     password: ${DB_PASSWORD:feuvert}
   jpa:

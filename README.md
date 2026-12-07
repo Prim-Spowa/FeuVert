@@ -70,7 +70,7 @@ Ouvrir http://localhost:4200, créer une recette, copier le lien client et l'ouv
 
 | Variable | Défaut | Rôle |
 |----------|--------|------|
-| `DB_URL` | `jdbc:postgresql://localhost:5432/feuvert` | Base de données |
+| `DB_URL` | `jdbc:postgresql://localhost:5434/feuvert` | Base de données |
 | `DB_USER` / `DB_PASSWORD` | `feuvert` / `feuvert` | Identifiants |
 | `ADMIN_TOKEN` | *(vide)* | Si défini, les routes du prestataire (`/api/projets`) exigent l'en-tête `X-Admin-Token`. **À définir dès que l'application est accessible depuis Internet.** L'interface propose un champ pour le saisir. |
 | `CORS_ORIGIN` | `http://localhost:4200` | Origine autorisée pour l'interface |
@@ -150,3 +150,5 @@ Au clic sur Lancer, RepoLaunch :
 Prérequis sur le PC : Git, Node.js 22+, Docker Desktop et un JDK 21 (`winget install EclipseAdoptium.Temurin.21.JDK`). Maven n'a pas besoin d'être installé : s'il est absent, `scripts/mvn.mjs` le télécharge une fois dans `.tools/`. Si Java manque, le lancement s'arrête avec un message qui indique quoi installer.
 
 Les mêmes commandes à la main : `npm ci` puis `npm start` à la racine.
+
+La base de FeuVert écoute sur le port 5434 de ton PC (et non 5432) pour ne pas entrer en conflit avec un PostgreSQL déjà installé. Si tu as déjà lancé une version précédente avec un mauvais mot de passe en mémoire, repars d'une base neuve : `docker compose down -v` puis relance.
