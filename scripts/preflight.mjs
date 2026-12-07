@@ -8,8 +8,10 @@ function run(cmd, args) {
 
 const problems = [];
 const java = run('java', ['-version']);
-const major = java ? Number(/version "(\d+)/.exec(java)?.[1]) : NaN;
-if (!java) problems.push('Java est introuvable. Installe un JDK 21 (ex. : winget install EclipseAdoptium.Temurin.21.JDK).');
+const raw = java ? /version "(\d+)(?:\.(\d+))?/.exec(java) : null;
+// Java 8 et antérieurs s'annoncent « 1.8 » : la version majeure est alors le second nombre.
+const major = raw ? Number(raw[1] === '1' ? raw[2] : raw[1]) : NaN;
+if (!java) problems.push('Java est introuvable. Installe un JDK 21 (ex. : winget install EclipseAdoptium.Temurin.21.JDK) puis rouvre RepoLaunch.');
 else if (!(major >= 21)) problems.push(`Java ${Number.isNaN(major) ? '?' : major} détecté : un JDK 21 ou plus est nécessaire.`);
 if (!run('mvn', ['-v'])) problems.push('Maven est introuvable. Installe-le (ex. : winget install Apache.Maven) puis rouvre RepoLaunch.');
 
