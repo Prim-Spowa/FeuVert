@@ -136,3 +136,17 @@ Notification par e-mail, plusieurs prestataires avec comptes, signature par code
 ## Documentation
 
 Étapes de conception dans [`docs/`](docs/). Guide d'utilisation et de maintenance : [`docs/06-documentation.md`](docs/06-documentation.md).
+
+## Lancer avec RepoLaunch
+
+Le dépôt est reconnu par [RepoLaunch](https://github.com/Prim-Spowa/RepoLaunch) comme un projet « Web Node + Docker » : un `package.json` à la racine, un `docker-compose.yml` et un script `start`.
+
+Au clic sur Lancer, RepoLaunch :
+1. démarre Docker puis la base PostgreSQL (`docker compose up -d --wait`, attend que la base réponde) ;
+2. installe les dépendances (`npm ci` à la racine, qui installe aussi celles du front Angular) ;
+3. lance `npm start` : vérification de Java 21 et de Maven (`scripts/preflight.mjs`), puis l'API Spring Boot (port 8080) et le front Angular (port 4200) en parallèle ;
+4. ouvre le navigateur sur l'adresse du front dès qu'elle apparaît dans les journaux.
+
+Prérequis sur le PC : Git, Node.js 22+, Docker Desktop, JDK 21 et Maven. Si Java ou Maven manque, le lancement s'arrête avec un message qui indique quoi installer.
+
+Les mêmes commandes à la main : `npm ci` puis `npm start` à la racine.
